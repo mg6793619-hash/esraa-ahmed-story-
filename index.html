@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكايتنا الحلوة 💕 إسراء &amp; أحمد</title>
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #fde8ef;
+      --card: #ffffff;
+      --pink: #f45b8e;
+      --pink-dark: #d93b72;
+      --soft: #ffe3ec;
+      --text: #3a2330;
+      --muted: #8c6678;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(244, 91, 142, 0.22);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(0.9); opacity: 0; }
+      15% { opacity: 1; }
+      to { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      z-index: 1;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: rgba(255,255,255,0.75);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(217, 59, 114, 0.08);
+    }
+    .bar {
+      flex: 1;
+      height: 8px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 11%;
+      background: linear-gradient(90deg, #ff85ad, var(--pink));
+      transition: width 0.35s ease;
+    }
+    .step-label { font-size: 12px; font-weight: 700; color: var(--pink-dark); }
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(217, 59, 114, 0.12);
+      border: 1px solid #ffd6e4;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--pink-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1, h2 { margin: 8px 0; color: #2d1623; }
+    p { color: var(--muted); line-height: 1.8; margin: 8px 0; }
+    .hidden { display: none !important; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #f7bfd2;
+      font-size: 16px;
+      text-align: center;
+      outline: none;
+      margin-top: 12px;
+      background: #fff9fb;
+    }
+    input:focus { border-color: var(--pink); }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa6, var(--pink-dark));
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(217, 59, 114, 0.25);
+    }
+    .btn-ghost {
+      background: #fff2f6;
+      color: var(--pink-dark);
+      border: 1px solid #ffc7da;
+    }
+    .err { color: #c91d5c; font-size: 13px; min-height: 20px; margin-top: 8px; }
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .time-box {
+      background: #fff5f8;
+      border: 1px solid #ffd6e4;
+      border-radius: 18px;
+      padding: 12px 8px;
+    }
+    .time-num { font-size: 22px; font-weight: 800; color: var(--pink-dark); }
+    .time-lbl { font-size: 12px; color: var(--muted); }
+    .cassette {
+      background: linear-gradient(180deg, #ff9ab9, #f25c8d);
+      border-radius: 22px;
+      padding: 18px;
+      color: #fff;
+      margin: 14px 0;
+    }
+    .reels {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(255,255,255,0.92);
+      color: var(--pink-dark);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .spin { display: inline-block; animation: spin 3s linear infinite; }
+    .paused .spin { animation-play-state: paused; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .memory-card {
+      background: #fff7fa;
+      border: 1px solid #ffd4e3;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+    .memory-card h3 { margin: 0 0 6px; color: var(--pink-dark); font-size: 16px; }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #fff7fa;
+      border: 1.5px solid #ffd1e1;
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 15px;
+      margin-top: 9px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .option-btn:hover { border-color: var(--pink); background: #ffebf2; }
+    .teddy { font-size: 86px; line-height: 1.1; margin: 12px 0; }
+    .heart-final {
+      width: 190px;
+      height: 155px;
+      margin: 14px auto;
+      background: linear-gradient(135deg, #ff7aa6, var(--pink-dark));
+      border-radius: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 16px 32px rgba(217, 59, 114, 0.25);
+    }
+    .file-note { font-size: 12px; color: var(--muted); margin-top: 8px; word-break: break-all; }
+    .dates-pill {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .dates-pill span {
+      background: #fff5f8;
+      border: 1px solid #ffd4e3;
+      color: var(--pink-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+  <audio id="bgAudio" src="./song.mp3" preload="auto" loop></audio>
+
+  <div class="shell">
+    <div class="progress-wrap">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="step-label" id="stepLabel">1/9</div>
+    </div>
+
+    <!-- 1: الباسورد -->
+    <section class="card step" data-step="1">
+      <div class="badge">حكايتنا الحلوة</div>
+      <div style="font-size:44px">💕</div>
+      <h1>في عالمنا الصغير...</h1>
+      <p>سر صغير لراجل روح قلبي وحياتي وعمري كله، أحمد 💌</p>
+      <input type="password" id="passInput" placeholder="اكتب الكلمة السحرية..." />
+      <div class="err" id="passErr"></div>
+      <button class="btn btn-primary" id="unlockBtn">افتح قلبي 💕</button>
+      <button class="btn btn-ghost" onclick="goStep(2)">مفاجأة لأحمد 💕</button>
+    </section>
+
+    <!-- 2: الفراشة -->
+    <section class="card step hidden" data-step="2">
+      <div style="font-size:52px">🦋</div>
+      <h2>من أول يوم عرفتك فيه...</h2>
+      <p>والدنيا بقى ليها طعم تاني ✨</p>
+      <button class="btn btn-primary" onclick="goStep(3)">يا أحلى حاجة في عمري 💕 كمّل معايا</button>
+    </section>
+
+    <!-- 3: الرسالة -->
+    <section class="card step hidden" data-step="3">
+      <div class="badge">رسالة من إسراء إلى أحمد</div>
+      <h2>إلى راجل روح قلبي وحياتي وعمري كله</h2>
+      <p>
+        كل سنة وإنت حبيبي ونصيبي الحلو من الدنيا. ربنا يخليك ليا وما يحرمني منك أبدًا ويجمعني بيك في الحلال ونفضل سند لبعض مهما حصل ❤️. ربنا يقدرني وأكون ليك كل حاجة وأعوضك عن أي حاجة وحشة شوفتها في حياتك. نفسي أشوفك مبسوط على طول وأشوف ضحكتك اللي كل ما أشوفها وأسمعها تنسيني أي حاجة تانية. بحبك يا أحلى حاجة حصلتلي في حياتي ❤️🫂
+      </p>
+      <button class="btn btn-primary" onclick="goStep(4)">كمّل رحلتنا 💕</button>
+    </section>
+
+    <!-- 4: العداد -->
+    <section class="card step hidden" data-step="4">
+      <div class="badge">وقتنا سوا من 2/10/2026</div>
+      <h2>كل ثانية بتعدي...</h2>
+      <div class="counter-grid">
+        <div class="time-box"><div class="time-num" id="tMonths">00</div><div class="time-lbl">شهور</div></div>
+        <div class="time-box"><div class="time-num" id="tDays">00</div><div class="time-lbl">أيام</div></div>
+        <div class="time-box"><div class="time-num" id="tHours">00</div><div class="time-lbl">ساعات</div></div>
+        <div class="time-box"><div class="time-num" id="tMins">00</div><div class="time-lbl">دقائق</div></div>
+        <div class="time-box"><div class="time-num" id="tSecs">00</div><div class="time-lbl">ثواني</div></div>
+        <div class="time-box"><div class="time-num" id="tTotalSec">00</div><div class="time-lbl">نبضة</div></div>
+      </div>
+      <div class="dates-pill">
+        <span>تعرفنا: 2/10/2026</span>
+        <span>خطوبتنا: 23/10/2026</span>
+      </div>
+      <button class="btn btn-primary" onclick="goStep(5)">شوف شريط الذكريات 🎶</button>
+    </section>
+
+    <!-- 5: شريط الأغنية -->
+    <section class="card step hidden" data-step="5">
+      <div class="badge">موسيقى هدية ليك</div>
+      <h2>شريط ذكرياتنا</h2>
+      <div class="cassette paused" id="cassetteBox">
+        <div>أغلى نغمة ليك يا أحمد</div>
+        <div class="reels">
+          <span class="spin">💿</span>
+          <span id="audioStatus">جاهز للتشغيل</span>
+          <span class="spin">💿</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="togglePlayBtn">▶ تشغيل الأغنية</button>
+      <label class="btn btn-ghost" style="display:block">
+        اختار أغنية MP3 من جهازك
+        <input type="file" id="audioFileInput" accept="audio/*" hidden />
+      </label>
+      <div class="file-note" id="fileNote">الملف الافتراضي: song.mp3</div>
+      <button class="btn btn-ghost" onclick="goStep(6)">شوف ألبوم ذكرياتنا 📸</button>
+    </section>
+
+    <!-- 6: كروت الذكريات -->
+    <section class="card step hidden" data-step="6">
+      <h2>كروت ذكرياتنا</h2>
+      <div class="memory-card">
+        <h3>يوم التعرف — 2/10/2026</h3>
+        <p>اليوم اللي بدأ فيه أجمل فصل في عمري وعرفت فيه راجل روح قلبي.</p>
+      </div>
+      <div class="memory-card">
+        <h3>يوم الخطوبة — 23/10/2026</h3>
+        <p>الخطوة اللي كملت فرحتنا وخلت وجودك في حياتي أمان وسند.</p>
+      </div>
+      <div class="memory-card">
+        <h3>كل لحظة مع بعض</h3>
+        <p>ضحكتك وصوتك هم أكتر حاجة بتنسيّني أي تعب أو زعل.</p>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">يلا نلعب لعبة سريعة 🎲</button>
+    </section>
+
+    <!-- 7: الأسئلة -->
+    <section class="card step hidden" data-step="7">
+      <div class="badge" id="qCounter">سؤال 1 من 4</div>
+      <h2 id="qText"></h2>
+      <div id="qOptions"></div>
+      <div id="qFeedback" class="hidden" style="margin-top:14px">
+        <p id="qReply" style="color:var(--pink-dark);font-weight:700"></p>
+        <button class="btn btn-primary" id="qNextBtn">السؤال اللي بعده 💌</button>
+      </div>
+    </section>
+
+    <!-- 8: الدبدوب -->
+    <section class="card step hidden" data-step="8">
+      <div class="badge">مفاجأة ليك</div>
+      <h2>دبدوب وقلبه...</h2>
+      <div class="teddy">🧸</div>
+      <p>خلي بالك إنك أجمل حاجة في حياتي، وربنا يقدرني وأعوضك عن أي حاجة وحشة شوفتها 💕</p>
+      <button class="btn btn-primary" onclick="goStep(9)">آخر مفاجأة ليك 💕</button>
+    </section>
+
+    <!-- 9: النهاية -->
+    <section class="card step hidden" data-step="9">
+      <div class="badge">بداية مش نهاية</div>
+      <div class="heart-final">إسراء ❤️ أحمد</div>
+      <h2>والمشوار لسه في أوله...</h2>
+      <p>ربنا يخليك ليا ويجمعني بيك في الحلال ونفضل سند لبعض مهما حصل ❤️🫂</p>
+      <button class="btn btn-primary" onclick="goStep(1)">نعيد الحكاية من الأول؟ 🔁</button>
+    </section>
+  </div>
+
+  <script>
+    const PASSCODE = "Love"; // غيّر الباسورد هنا لو حبيت
+    const START_DATE = new Date("2026-10-02T00:00:00"); // يوم التعرف 2/10/2026
+
+    const questions = [
+      {
+        q: "إيه أكتر حاجة بتفرحك يا أحمد؟",
+        opts: ["ضحكتنا سوا", "رسالة مفاجأة مني", "قعدتنا وهدوئنا", "كل اللي فات ده"],
+        reply: "إجابة حلوة زيك! نفسي أشوفك مبسوط على طول ❤️"
+      },
+      {
+        q: "لو زعلت، إزاي تحب أصالحك؟",
+        opts: ["كلمة حلوة من القلب", "حضن وسند من غير كلام", "نحكي بصراحة وهدوء", "كل حاجة بتيجي منك حلوة"],
+        reply: "ربنا يقدرني وأكون ليك كل حاجة وأعوضك عن أي زعل ❤️"
+      },
+      {
+        q: "إيه أكتر وقت بتحبه في اليوم؟",
+        opts: ["أول ما أصحى وأطمن عليك", "وقت المغرب والهدوء", "آخر اليوم وقت ما بنحكي", "كل وقت وإنتي معايا"],
+        reply: "اليوم بيحلو أكتر وقت ما أسمع صوتك وضحكتك ❤️"
+      },
+      {
+        q: "إيه أحلى حاجة في حكايتنا؟",
+        opts: ["تعارفنا 2/10/2026", "خطوبتنا 23/10/2026", "إننا سند لبعض", "كل تفاصيلنا سوا"],
+        reply: "ربنا يجمعني بيك في الحلال ونفضل سند لبعض مهما حصل ❤️🫂"
+      }
+    ];
+
+    const audio = document.getElementById("bgAudio");
+    const cassetteBox = document.getElementById("cassetteBox");
+    const audioStatus = document.getElementById("audioStatus");
+    const togglePlayBtn = document.getElementById("togglePlayBtn");
+
+    function updateAudioUI() {
+      const playing = !audio.paused;
+      cassetteBox.classList.toggle("paused", !playing);
+      togglePlayBtn.textContent = playing ? "⏸ إيقاف الأغنية" : "▶ تشغيل الأغنية";
+      audioStatus.textContent = playing ? "شغالة دلوقتي..." : "متوقفة";
+    }
+
+    function playAudioSafe() {
+      audio.play().then(updateAudioUI).catch(() => {
+        audioStatus.textContent = "اضغط تشغيل من الكاسيت";
+      });
+    }
+
+    togglePlayBtn.addEventListener("click", () => {
+      if (audio.paused) playAudioSafe();
+      else { audio.pause(); updateAudioUI(); }
+    });
+
+    document.getElementById("audioFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      document.getElementById("fileNote").textContent = "تم اختيار: " + file.name;
+      playAudioSafe();
+    });
+
+    function goStep(stepNum) {
+      document.querySelectorAll(".step").forEach(el => {
+        el.classList.toggle("hidden", Number(el.dataset.step) !== stepNum);
+      });
+      document.getElementById("stepLabel").textContent = `${stepNum}/9`;
+      document.getElementById("barFill").style.width = `${(stepNum / 9) * 100}%`;
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("passInput").value.trim();
+      if (val.toLowerCase() === PASSCODE.toLowerCase() || val === "") {
+        document.getElementById("passErr").textContent = "";
+        playAudioSafe();
+        goStep(2);
+      } else {
+        document.getElementById("passErr").textContent = "الكلمة السحرية مش مظبوطة، جرّب تاني.";
+      }
+    });
+
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - START_DATE.getTime());
+      const totalSec = Math.floor(diff / 1000);
+      const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
+      const days = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30);
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = totalSec % 60;
+      document.getElementById("tMonths").textContent = String(months).padStart(2, "0");
+      document.getElementById("tDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("tHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("tMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("tSecs").textContent = String(secs).padStart(2, "0");
+      document.getElementById("tTotalSec").textContent = String(totalSec % 100).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    let qIdx = 0;
+    function startQuiz() {
+      qIdx = 0;
+      renderQuestion();
+      goStep(7);
+    }
+    function renderQuestion() {
+      const item = questions[qIdx];
+      document.getElementById("qCounter").textContent = `سؤال ${qIdx + 1} من ${questions.length}`;
+      document.getElementById("qText").textContent = item.q;
+      document.getElementById("qFeedback").classList.add("hidden");
+      const optsBox = document.getElementById("qOptions");
+      optsBox.innerHTML = "";
+      item.opts.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.getElementById("qReply").textContent = item.reply;
+          document.getElementById("qFeedback").classList.remove("hidden");
+          document.getElementById("qNextBtn").textContent =
+            qIdx < questions.length - 1 ? "السؤال اللي بعده 💌" : "شوف مفاجأة الدبدوب 🧸";
+        };
+        optsBox.appendChild(btn);
+      });
+    }
+    document.getElementById("qNextBtn").addEventListener("click", () => {
+      if (qIdx < questions.length - 1) { qIdx++; renderQuestion(); }
+      else goStep(8);
+    });
+
+    const heartsBg = document.getElementById("heartsBg");
+    for (let i = 0; i < 16; i++) {
+      const h = document.createElement("div");
+      h.className = "heart-float";
+      h.textContent = "♥";
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.fontSize = `${14 + Math.random() * 18}px`;
+      h.style.animationDuration = `${8 + Math.random() * 9}s`;
+      h.style.animationDelay = `${Math.random() * 6}s`;
+      heartsBg.appendChild(h);
+    }
+  </script>
+</body>
+</html>
